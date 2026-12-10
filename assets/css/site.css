@@ -118,10 +118,10 @@ p{margin:0}
 @keyframes liftaway{to{transform:translateY(-100%)}}
 
 /* ---------- marquee bands (Kogi-style, tilted and crossing) ---------- */
-.bands{position:relative;height:150px;overflow:hidden;background:#171410;margin-top:-1px}
+.bands{position:relative;height:168px;overflow:hidden;background:#171410;margin-top:-1px}
 .band{position:absolute;left:-5%;right:-5%;overflow:hidden;border-block:3px solid var(--ink)}
 .band--red{top:22px;background:var(--red);color:#fff;transform:rotate(-2.2deg);z-index:2;box-shadow:0 14px 24px -14px rgba(0,0,0,.45)}
-.band--sun{top:70px;background:var(--sun);color:var(--ink);transform:rotate(1.6deg)}
+.band--sun{top:92px;background:var(--sun);color:var(--ink);transform:rotate(1.6deg)}
 .band__track{display:flex;width:max-content;animation:scroll 44s linear infinite}
 .band--sun .band__track{animation-direction:reverse;animation-duration:52s}
 .band ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
@@ -348,9 +348,9 @@ p{margin:0}
   .nav{inset:70px 0 auto 0}
   .brand img{width:48px;height:48px}
   .brand b{font-size:21px}
-  .bands{height:118px}
+  .bands{height:136px}
   .band li{font-size:21px;padding:12px 0}
-  .band--sun{top:58px}
+  .band--sun{top:74px}
   .band li svg{margin:0 14px;width:24px}
   .hero .wrap{padding-top:48px;padding-bottom:48px;gap:24px}
   .hero h1{font-size:clamp(54px,16vw,84px)}
