@@ -117,12 +117,19 @@ p{margin:0}
 @keyframes handup{to{transform:translateY(0) rotate(var(--r))}}
 @keyframes liftaway{to{transform:translateY(-100%)}}
 
-/* ---------- ticker ---------- */
-.ticker{background:var(--sun);color:var(--ink);overflow:hidden;border-block:3px solid var(--ink)}
-.ticker__track{display:flex;width:max-content;animation:scroll 38s linear infinite}
-.ticker ul{display:flex;margin:0;padding:0;list-style:none}
-.ticker li{font:900 26px/1 var(--display);text-transform:uppercase;padding:16px 0;white-space:nowrap;display:flex;align-items:center}
-.ticker li::after{content:"";width:9px;height:9px;margin:0 22px;background:var(--red);transform:rotate(45deg)}
+/* ---------- marquee bands (Kogi-style, tilted and crossing) ---------- */
+.bands{position:relative;height:150px;overflow:hidden;background:#171410;margin-top:-1px}
+.band{position:absolute;left:-5%;right:-5%;overflow:hidden;border-block:3px solid var(--ink)}
+.band--red{top:22px;background:var(--red);color:#fff;transform:rotate(-2.2deg);z-index:2;box-shadow:0 14px 24px -14px rgba(0,0,0,.45)}
+.band--sun{top:70px;background:var(--sun);color:var(--ink);transform:rotate(1.6deg)}
+.band__track{display:flex;width:max-content;animation:scroll 44s linear infinite}
+.band--sun .band__track{animation-direction:reverse;animation-duration:52s}
+.band ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.band li{display:flex;align-items:center;font:900 26px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;padding:15px 0;white-space:nowrap}
+.band li svg{width:30px;height:18px;margin:0 20px;flex:none}
+.band--red li svg{color:var(--sun)}
+.band--sun li svg{color:var(--red)}
+.bands:hover .band__track{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* ---------- sections ---------- */
@@ -341,6 +348,10 @@ p{margin:0}
   .nav{inset:70px 0 auto 0}
   .brand img{width:48px;height:48px}
   .brand b{font-size:21px}
+  .bands{height:118px}
+  .band li{font-size:21px;padding:12px 0}
+  .band--sun{top:58px}
+  .band li svg{margin:0 14px;width:24px}
   .hero .wrap{padding-top:48px;padding-bottom:48px;gap:24px}
   .hero h1{font-size:clamp(54px,16vw,84px)}
   .hero__lede{font-size:17px}
@@ -375,6 +386,6 @@ p{margin:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-  .ticker__track{animation:none}
+  .band__track{animation:none}
   .intro{display:none}
 }

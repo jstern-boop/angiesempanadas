@@ -59,7 +59,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 <script src="../assets/js/site.js?v=2" defer></script>
 </head>
 """
@@ -74,6 +74,24 @@ IG_URL = "https://www.instagram.com/angiesempanadasoflillc/"
 PHONE = "(347) 992-7734"
 PHONE_HREF = "tel:+13479927734"
 EMAIL = "angiesempanadasli@gmail.com"
+
+
+EMPANADA = '<svg viewBox="0 0 30 18" aria-hidden="true" fill="currentColor"><path d="M2 16C2 8 8 2 15 2s13 6 13 14z"/><path d="M2 16h26" stroke="currentColor" stroke-width="2.4" stroke-dasharray="2.4 2.2" fill="none"/></svg>'
+
+EVENTS = ["Book Angie's for your event", "Catering trays", "Private events", "Food truck rental",
+          "Family parties", "Office lunches", "Frozen empanadas by the dozen", "Vegan &amp; gluten-free"]
+FLAVORS = ["Chicken &amp; Cheese", "Beef", "Buffalo Chicken", "Bacon Cheeseburger", "Mac &amp; Cheese",
+           "Vegan Mushroom", "Guava &amp; Cheese", "Rainbow Cookie", "Moe's Cubano", "Mango Habanero"]
+
+
+def bands():
+    def row(items):
+        li = "".join(f"<li>{x}{EMPANADA}</li>" for x in items)
+        return f"<ul>{li}</ul><ul>{li}</ul>"
+    return f"""<div class="bands" aria-hidden="true">
+  <div class="band band--red"><div class="band__track">{row(EVENTS)}</div></div>
+  <div class="band band--sun"><div class="band__track">{row(FLAVORS)}</div></div>
+</div>"""
 
 
 def intro():

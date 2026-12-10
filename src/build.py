@@ -1,6 +1,6 @@
 """Builds basic/index.html (3-page plan) and full/index.html (5-page plan)."""
 import pathlib
-from partials import (HEAD, img, intro, topbar, header, awards, flavors, reviews,
+from partials import (bands, HEAD, img, intro, topbar, header, awards, flavors, reviews,
                       contact, footer, VIDEO, VIDEO_POSTER, PHONE, PHONE_HREF)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -36,6 +36,8 @@ basic += f"""<body class="basic">
     </div>
   </div>
 </section>
+
+{bands()}
 
 {awards(compact=True)}
 
@@ -79,10 +81,6 @@ basic += f"""<body class="basic">
 F_LINKS = [("Home", "Home"), ("Menu &amp; Schedule", "Menu & Schedule"), ("Catering &amp; Events", "Catering & Events"),
            ("Our Story", "Our Story"), ("Contact", "Contact")]
 
-TICKER = ["Chicken &amp; Cheese", "Beef", "Buffalo Chicken", "Bacon Cheeseburger", "Mac &amp; Cheese",
-          "Vegan Mushroom", "Guava &amp; Cheese", "Rainbow Cookie", "Moe's Cubano", "Mango Habanero"]
-tick = "".join(f"<li>{t}</li>" for t in TICKER)
-
 full = HEAD.format(title="Angie's Empanadas of Long Island | Food truck, catering & private events",
                    logo_small=img("logo", 64, fit=True))
 full += f"""<body class="full">
@@ -113,7 +111,7 @@ full += f"""<body class="full">
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker__track"><ul>{tick}</ul><ul>{tick}</ul></div></div>
+{bands()}
 
 {awards()}
 
