@@ -1,7 +1,7 @@
 """Shared pieces for the two Angie's Empanadas demo homepages.
 
-Photos are loaded from Angie's current Wix media library (their own photos).
-At launch they get copied into /assets/img and these URLs change to local paths.
+Photos and video are Angie's own, copied from their current site into /assets.
+P keeps the original Wix media IDs so they can be downloaded again if needed.
 """
 
 WIX = "https://static.wixstatic.com/media/"
@@ -36,15 +36,13 @@ P = {
     "mac_tray": "b1fd83_d83ae8f4c78347e28b577be11a620548~mv2.png",
 }
 
-VIDEO = "https://video.wixstatic.com/video/b1fd83_0e04540bb0b64364b281b4115579db49/1080p/mp4/file.mp4"
-VIDEO_POSTER = WIX + "b1fd83_0e04540bb0b64364b281b4115579db49f000.jpg/v1/fill/w_1600,h_900,al_c,q_80,enc_auto/poster.jpg"
+VIDEO = "../assets/video/folding-720.mp4"
+VIDEO_POSTER = "../assets/img/video-poster.webp"
 
 
 def img(key, w, h=None, fit=False):
-    pid = P[key]
-    if fit:
-        return f"{WIX}{pid}/v1/fit/w_{w},h_{h or w},q_90,enc_auto/{key}.png"
-    return f"{WIX}{pid}/v1/fill/w_{w},h_{h},al_c,q_80,enc_auto/{key}.jpg"
+    """Local copy of the photo: small (600px) or large (1400px) version."""
+    return f"../assets/img/{key}-{600 if max(w, h or 0) <= 600 else 1600}.webp"
 
 
 HEAD = """<!DOCTYPE html>
@@ -53,14 +51,13 @@ HEAD = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://static.wixstatic.com; media-src https://video.wixstatic.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{title}</title>
 <meta name="description" content="Hand-folded empanadas, Cuban sandwiches and Puerto Rican catering trays from Angie's Empanadas, Long Island's award-winning empanada food truck.">
 <link rel="icon" href="{logo_small}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://static.wixstatic.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap">
 <link rel="stylesheet" href="../assets/css/site.css?v=1">
 <script src="../assets/js/site.js?v=1" defer></script>

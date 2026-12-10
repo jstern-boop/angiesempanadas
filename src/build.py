@@ -256,7 +256,7 @@ full += f"""<body class="full">
 """
 
 # ------------------------------------------------------------------ chooser at the repo root
-chooser = HEAD.replace("../assets/", "assets/").format(
+chooser = HEAD.format(
     title="Angie's Empanadas | Two homepage previews", logo_small=img("logo", 64, fit=True))
 chooser += f"""<body>
 <main class="section">
@@ -277,5 +277,5 @@ chooser += f"""<body>
 (ROOT / "full").mkdir(exist_ok=True)
 (ROOT / "basic" / "index.html").write_text(basic)
 (ROOT / "full" / "index.html").write_text(full)
-(ROOT / "index.html").write_text(chooser)
+(ROOT / "index.html").write_text(chooser.replace("../assets/", "assets/"))
 print("built", len(basic), len(full), len(chooser))

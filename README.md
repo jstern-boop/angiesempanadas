@@ -8,4 +8,4 @@ Two homepage previews built by Island Pixel Studios. Hidden from search engines 
 
 Links to other pages are placeholders and show a short "comes next" note.
 
-Photos and the hero video currently load from Angie's existing Wix media library. At launch, copy them into `assets/img/`, update the URLs in `src/partials.py`, run `python3 src/build.py`, and tighten the Content-Security-Policy to `'self'` only.
+Photos and the hero video are Angie's own, copied from their current site into `assets/img/` and `assets/video/` (two sizes per photo). Pages are built from `src/` with `python3 src/build.py`.
