@@ -126,7 +126,7 @@ full += f"""<body class="full">
     <div class="ways">
       <a class="way reveal" href="#" data-page="Menu & Schedule"><img src="{img('truck_side', 1000, 900)}" alt="" loading="lazy"><span class="num">01</span><h3>Find the truck</h3><p>See where we're parked this week and what's on the menu.</p><span class="arrow">See the schedule →</span></a>
       <a class="way reveal" href="#" data-page="Catering & Events"><img src="{img('chicken_tray', 800, 900)}" alt="" loading="lazy"><span class="num">02</span><h3>Catering trays</h3><p>Pernil, rice, beans, empanadas by the dozen and flan.</p><span class="arrow">Catering menu →</span></a>
-      <a class="way reveal" href="#" data-page="Catering & Events"><img src="{img('moe_window', 800, 900)}" alt="" loading="lazy"><span class="num">03</span><h3>Book the truck</h3><p>Birthdays, block parties, offices and weddings.</p><span class="arrow">Book a date →</span></a>
+      <a class="way reveal" href="#" data-page="Catering & Events"><img src="{img('moe_window', 800, 900)}" alt="" loading="lazy"><span class="num">03</span><h3>Book the truck</h3><p>Family parties, office lunches and private events.</p><span class="arrow">Book a date →</span></a>
     </div>
   </div>
 </section>
@@ -136,14 +136,14 @@ full += f"""<body class="full">
     <div class="sched__copy reveal">
       <h2 id="sched-h">Catch us outside</h2>
       <span class="script">picture us rollin' up to your block.</span>
-      <p>We pop up at farmers markets, breweries, offices and festivals all over Long Island. Here's where we'll be next.</p>
+      <p>We pop up at markets, offices and events all over Long Island. Here's where we'll be next.</p>
       <a class="btn btn--red" href="#" data-page="Catering & Events"><span>Want us in your town?</span></a>
     </div>
     <div class="reveal">
       <ol class="stops">
         <li class="stop"><div class="day">Fri<small>Next stop</small></div><div><b>Office lunch pop-up</b><span>Town, NY</span></div><time>11a–2p</time></li>
         <li class="stop"><div class="day">Sat<small>Weekend</small></div><div><b>Farmers market</b><span>Town, NY</span></div><time>9a–1p</time></li>
-        <li class="stop"><div class="day">Sat<small>Evening</small></div><div><b>Brewery night</b><span>Town, NY</span></div><time>5p–9p</time></li>
+        <li class="stop"><div class="day">Sat<small>Evening</small></div><div><b>Community event</b><span>Town, NY</span></div><time>5p–9p</time></li>
         <li class="stop"><div class="day">Sun<small>Weekend</small></div><div><b>Private event</b><span>Booked</span></div><time>All day</time></li>
       </ol>
       <span class="demo-tag">Sample stops. Your real schedule goes here.</span>
@@ -200,7 +200,7 @@ full += f"""<body class="full">
       <p class="eyebrow h2-red">Private events</p>
       <h2 class="h2-lg">Bring the truck<br>to your party.</h2>
       <ul class="checks">
-        <li>Birthdays, graduations, showers, block parties and office lunches</li>
+        <li>Family parties, office lunches and private events</li>
         <li>Choose your empanadas and plates ahead of time</li>
         <li>Vegan and gluten-free options for every guest</li>
       </ul>
@@ -224,7 +224,7 @@ full += f"""<body class="full">
     <div class="reveal">
       <p class="eyebrow h2-red">Our story</p>
       <h2 id="story-h">Started at a farmers market.<br><span class="h2-red">Now all over Long Island.</span></h2>
-      <p>Angie and Moe started Angie's Empanadas in 2021, in the middle of the pandemic, with a table at local farmers markets and a family sofrito recipe they still keep secret. Today it's a full food truck, catering trays and private events.</p>
+      <p>Angie and Moe started Angie's Empanadas in 2021, in the middle of the pandemic, with a table at local farmers markets and a sofrito recipe they still keep secret. Today it's a full food truck, catering trays and private events.</p>
       <p>Moe makes every sauce himself, including a mango habanero with peppers he grows at home. And we buy local when we can, from the mushrooms in our vegan empanadas to the bakery behind our rainbow cookie empanada.</p>
       <span class="script">From our family to your table.</span>
       <p class="mt-22"><a class="btn btn--ink" href="#" data-page="Our Story"><span>Read our story</span></a></p>
